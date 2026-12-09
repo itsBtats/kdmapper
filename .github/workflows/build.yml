@@ -1,0 +1,24 @@
+name: Build kdmapper
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build Release x64
+        run: msbuild kdmapper.sln /p:Configuration=Release /p:Platform=x64 /m
+
+      - name: Upload kdmapper.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: kdmapper-x64
+          path: "**/kdmapper.exe"
